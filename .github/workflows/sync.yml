@@ -1,0 +1,43 @@
+name: Sync Meridies calendar
+
+on:
+  schedule:
+    - cron: "23 10 * * *"   # daily, 10:23 UTC
+  workflow_dispatch:        # adds the "Run workflow" button
+  push:
+    branches: [main]
+    paths: [sync.py, .github/workflows/sync.yml]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: calendar-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}meridies.ics
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python sync.py
+      - name: Save the calendar (and a monthly heartbeat)
+        run: |
+          date -u +%Y-%m > heartbeat.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/meridies.ics heartbeat.txt
+          git diff --cached --quiet || { git commit -m "Update calendar"; git push; }
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v5
