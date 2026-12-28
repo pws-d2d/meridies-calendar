@@ -217,6 +217,16 @@ LOCATION:Bert Adams Scout Camp 218 Scout Rd.\, Covington\, GA 30016
 URL:https://meridies.org/events/meridian-challenge-of-arms-2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:4312@meridies.org
+DTSTAMP:20261228T205754Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270322
+SUMMARY:Gulf Wars XXXV (2027)
+DESCRIPTION:https://gulfwars.org/
+LOCATION:26 Kings Highway Lumberton\, MS 39455
+URL:https://meridies.org/events/gulf-wars-xxxv-2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:3994@meridies.org
 DTSTAMP:20261128T162039Z
 DTSTART;VALUE=DATE:20270402
